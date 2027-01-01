@@ -1,3 +1,4 @@
+#include <rex/perf/path_profile.h>
 #include <rex/x360/render_hooks.h>
 #include "ac1_command_processor.h"
 #include "translator/ac1_translator.h"
@@ -143,11 +144,39 @@ Ac1CommandProcessor::GetTranslatedShader(
     return result;
 }
 
+void Ac1CommandProcessor::WriteRegister(
+    uint32_t index, uint32_t value) {
+
+    const uint32_t offset = index - 0x4000u;
+
+    if (offset < 0x800u && register_file_) {
+        if (register_file_->values[index] != value) {
+            const uint32_t stage = offset >> 10;
+            const uint32_t slot = (offset & 0x3FFu) >> 2;
+            uint32_t* dirty = dirty_constants_ + stage * 2;
+
+            if (slot < dirty[0])
+                dirty[0] = slot;
+
+            if (slot + 1 > dirty[1])
+                dirty[1] = slot + 1;
+
+            if (stage == 0)
+                ++constants_generation_vs_;
+            else
+                ++constants_generation_ps_;
+        }
+    }
+
+    rex::graphics::CommandProcessor::WriteRegister(index, value);
+}
+
 bool Ac1CommandProcessor::IssueDraw(
     rex::graphics::xenos::PrimitiveType prim_type,
     uint32_t index_count,
     IndexBufferInfo* index_buffer_info,
     bool major_mode_explicit) {
+  REX_PATH(rex_path::Scope prep{rex_path::Prepare};)
     if (!renderer_ || !register_file_) {
         return false;
     }
@@ -208,15 +237,18 @@ bool Ac1CommandProcessor::IssueDraw(
         active_vertex_shader()->ucode_data();
 
     request.generacion_vs = generation;
-    request.generacion_constantes_vs = generation;
-    request.generacion_constantes_ps = generation;
+    request.generacion_constantes_vs = constants_generation_vs_;
+    request.generacion_constantes_ps = constants_generation_ps_;
+    request.sucio_constantes = dirty_constants_;
     request.generacion_fetch = generation;
     request.generacion_encuadre = generation;
 
+    REX_PATH(rex_path::draws.add(); rex_path::Scope recording{rex_path::Draw};)
     return renderer_->Dibujar(request);
 }
 
 bool Ac1CommandProcessor::IssueCopy() {
+    REX_PATH(rex_path::Scope copying{rex_path::Copy};)
     if (!renderer_ || !register_file_) {
         return false;
     }
@@ -232,6 +264,7 @@ void Ac1CommandProcessor::IssueSwap(
     uint32_t frontbuffer_ptr,
     uint32_t frontbuffer_width,
     uint32_t frontbuffer_height) {
+    REX_PATH(rex_path::swaps.add(); rex_path::Scope swapping{rex_path::Swap};)
     if (!renderer_ || !register_file_)
         return;
 

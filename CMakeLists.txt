@@ -69,3 +69,32 @@ if(REXGLUE_PLATFORM_SWITCH)
         ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/xenos-translator
     )
 endif()
+
+# Optional autosave diagnostic instrumentation.
+option(AC1_AUTOSAVE_PROBE "Enable autosave diagnostics" OFF)
+
+if(AC1_AUTOSAVE_PROBE)
+    set(PROBE_SOURCE
+        "${CMAKE_CURRENT_SOURCE_DIR}/generated/default/ac1_recomp.161.cpp")
+
+    set_property(SOURCE "${PROBE_SOURCE}"
+        PROPERTY SKIP_PRECOMPILE_HEADERS ON)
+
+    set_property(SOURCE "${PROBE_SOURCE}"
+        APPEND PROPERTY COMPILE_OPTIONS
+        "-include"
+        "${CMAKE_CURRENT_SOURCE_DIR}/audit/autosave/probe.h")
+endif()
+
+option(AC1_CALLBACK_TRACE "Bounded callback lifetime trace" OFF)
+if(AC1_CALLBACK_TRACE)
+    if(NOT REXGLUE_PLATFORM_SWITCH OR AC1_AUTOSAVE_PROBE)
+        message(FATAL_ERROR "Use Switch with AC1_AUTOSAVE_PROBE=OFF for this trace")
+    endif()
+    foreach(unit IN ITEMS 32 34 42 50 59 74 77 92 100 104 110 120 127 128 133 136 161 173 174 45)
+        set(unit_path "${CMAKE_CURRENT_SOURCE_DIR}/generated/default/ac1_recomp.${unit}.cpp")
+        set_property(SOURCE "${unit_path}" PROPERTY SKIP_PRECOMPILE_HEADERS ON)
+        set_property(SOURCE "${unit_path}" APPEND PROPERTY COMPILE_OPTIONS
+            "-include" "${CMAKE_CURRENT_SOURCE_DIR}/audit/callback_deep/probe.h")
+    endforeach()
+endif()

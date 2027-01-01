@@ -1,0 +1,51 @@
+Baseline receipt: VALID 1 ERRORS 0 KEYS 52596
+17-entry control: VALID 1 ERRORS 0 KEYS 52613
+18-entry combined: VALID 1 ERRORS 0 KEYS 52614
+Extra graph changes: [] missing expected: [] removed: []
+PASS exact ordered tables 52596 -> 52614. All prior keys and symbols retained in order. No removals.
+PASS all prior node extents, authorities, blocks and recorded jump-table targets identical.
+PASS exactly one CONFIG node and one exclusive block per candidate. Added ownership conflicts 0. Inherited cross-owner block intersections: 4976
+PASS candidate TOML delta consists only of tested bounded entries. Validated=1 errors=0.
+ADD 821C3AA8..821C3AB0
+ADD 821C3AB0..821C3AC8
+ADD 822B70F8..822B7100
+ADD 82305CB8..82305CF8
+ADD 823C3260..823C3278
+ADD 823C9E78..823C9E88
+ADD 823C9E88..823C9E98
+ADD 823C9E98..823C9EA8
+ADD 8251CD38..8251CD50
+ADD 825A8A00..825A8A3C
+ADD 82624A40..82624A54
+ADD 826619B8..826619C4
+ADD 82663430..82663450
+ADD 826FFCA8..826FFCB4
+ADD 8296D178..8296D184
+ADD 82A2C1E0..82A2C1F8
+ADD 82A2C1F8..82A2C210
+ADD 82A2C210..82A2C228
+7fc9989b61b1f3bc8dba9860e8b99e4feef81e451b539bd61c06c3d72aa9fcbf /tmp/check196/new/ac1_functions.toml
+76f4d5b52a25136b8afd855c1473f3bc01e4820b228bed0e318392386b3cb5d9 delivery/candidate_functions.toml
+a7e6a03b66f80c4c31e83fad2cfe4bb8e2f1a65c4e0eb973e288b2082296f8d5 /tmp/check195/obs
+e136319130db4588c6cbb62fa6813fc38c75d23c2adb676d962a5d11d1e8d477 new/init
+25a82983908bd379431ebca6904066140bcf8bbab6ee71cff67086b88e1ceafe new/register
+cbdc135afd04e9f3bdfc053645e3d36e017431b1fc42ce6f4a71c3d99cedcbf4 new/final
+Cross-owner block-intersection pairs by authority, baseline = candidate: [((0, 1), 1), ((1, 4), 25), ((3, 3), 4950)]
+extent 82A2C1E0..82A2C1F8 decoded=6 terminal=bctr
+extent 82A2C210..82A2C228 decoded=6 terminal=bctr
+extent 82A2C1F8..82A2C210 decoded=6 terminal=bctr
+extent 823C3260..823C3278 decoded=6 terminal=bctr
+extent 823C9E78..823C9E88 decoded=4 terminal=bctr
+extent 823C9E88..823C9E98 decoded=4 terminal=bctr
+extent 823C9E98..823C9EA8 decoded=4 terminal=bctr
+extent 8251CD38..8251CD50 decoded=6 terminal=b .+3396220
+extent 825A8A00..825A8A3C decoded=15 terminal=b .-3644808
+extent 826619B8..826619C4 decoded=3 terminal=blr
+extent 826FFCA8..826FFCB4 decoded=3 terminal=blr
+extent 8296D178..8296D184 decoded=3 terminal=blr
+extent 821C3AA8..821C3AB0 decoded=2 terminal=b .+12108
+extent 821C3AB0..821C3AC8 decoded=6 terminal=b .+6190596
+extent 822B70F8..822B7100 decoded=2 terminal=b .+6628
+extent 82305CB8..82305CF8 decoded=16 terminal=bctr
+extent 82624A40..82624A54 decoded=5 terminal=blr
+extent 82663430..82663450 decoded=8 terminal=blr

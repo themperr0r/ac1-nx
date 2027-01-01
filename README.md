@@ -1,5 +1,45 @@
 # AC1-NX
 
+## Development Discontinued — January 1, 2027
+
+Active development of AC1-NX has been discontinued.
+
+A more mature independent Nintendo Switch port of
+Assassin's Creed is now available, offering better
+reported performance and gameplay stability.
+
+**Recommended alternative:**
+[iqbalriz/ac1-nx](https://github.com/iqbalriz/ac1-nx)
+
+Rather than duplicating existing efforts, I have decided
+to preserve this project as a technical reference and
+focus on new static recompilation projects.
+
+The final development snapshot includes experimental
+renderer improvements, additional function definitions,
+diagnostic tools and function discovery research.
+
+The final changes have not been fully validated on
+Nintendo Switch hardware and should not be considered
+a stable release.
+
+The source code and research will remain available
+under the project's existing license.
+
+Thank you to everyone who supported, tested or showed
+interest in this project.
+
+This was my first static recompilation project.
+The experience gained here will serve as the foundation
+for future projects.
+
+**See you in the next port!**
+
+— themperr0r
+
+---
+
+
 
 ## Development milestone — 2026-12-30
 

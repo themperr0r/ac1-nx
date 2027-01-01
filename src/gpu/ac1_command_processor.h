@@ -20,6 +20,8 @@ public:
 
     ~Ac1CommandProcessor() override;
 
+    void WriteRegister(uint32_t index, uint32_t value) override;
+
     void IssueSwap(uint32_t frontbuffer_ptr,
                    uint32_t frontbuffer_width,
                    uint32_t frontbuffer_height) override;
@@ -63,6 +65,14 @@ private:
     );
 
     uint64_t draw_generation_ = 0;
+
+    uint64_t constants_generation_vs_ = 1;
+    uint64_t constants_generation_ps_ = 1;
+
+    uint32_t dirty_constants_[4] = {
+        0, 256,
+        0, 256
+    };
     uint32_t shader_number_ = 0;
 
     using ShaderKey = std::pair<uint32_t, std::vector<uint32_t>>;
